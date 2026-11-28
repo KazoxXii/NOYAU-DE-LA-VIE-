@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <!-- Signalise à CSS que JS est actif : les animations ne masquent
+       le contenu que si JS pourra révéler les éléments ensuite. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============ SEO DE BASE ============ -->
+  <title>Le Noyau de la Vie | Accompagnement à la périnatalité & à la parentalité</title>
+  <meta name="description" content="Accompagnement bienveillant à la périnatalité et à la parentalité, du désir d'enfant au post-partum. Séances individuelles, packs et suivi personnalisé. Réservez votre appel découverte gratuit de 30 minutes." />
+  <meta name="keywords" content="périnatalité, parentalité, post-partum, désir d'enfant, préparation à la naissance, accompagnement grossesse, doula, thérapeute périnatale" />
+  <meta name="author" content="Le Noyau de la Vie" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.le-noyau-de-la-vie.fr/" />
+
+  <!-- Open Graph (partages réseaux sociaux) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Le Noyau de la Vie | Accompagnement à la périnatalité & à la parentalité" />
+  <meta property="og:description" content="Du désir d'enfant au post-partum : un accompagnement doux, structuré et profondément humain." />
+  <meta property="og:image" content="images/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon (dégradé terracotta, sans dépendance externe) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23C47A6B'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23F5EDE6'/%3E%3C/svg%3E" />
+
+  <!-- ============ POLICES (Google Fonts) ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ============ TAILWIND (CDN) + configuration sur mesure ============ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // Palette « cocon » — terracotta / crème / sauge / brun
+            terra:     { DEFAULT: '#C47A6B', deep: '#A85F4E', soft: '#D9A193', pale: '#F3DED7' },
+            cream:     { DEFAULT: '#F5EDE6', light: '#FBF7F3', deep: '#EADFd4' },
+            sage:      { DEFAULT: '#8A9A7B', deep: '#5F6E54', pale: '#E6EBE1' },
+            ink:       { DEFAULT: '#3F2E2A', soft: '#6B5751', mute: '#8A7A74' },
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Karla', 'system-ui', 'sans-serif'],
+          },
+          maxWidth: { container: '72rem' },
+          boxShadow: {
+            cocon: '0 18px 45px -25px rgba(63, 46, 42, 0.35)',
+            card:  '0 10px 30px -20px rgba(63, 46, 42, 0.4)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Feuille de style complémentaire (composants, animations, accessibilité) -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="bg-cream-light font-sans text-ink antialiased">
+
+  <!-- Lien d'évitement (accessibilité : navigation clavier) -->
+  <a href="#contenu" class="skip-link">Aller au contenu principal</a>
+
+  <!-- ================================================================
+       1. HEADER STICKY — logo + menu + CTA
+  ================================================================= -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="mx-auto flex max-w-container items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-10">
+
+      <!-- Logo -->
+      <a href="#accueil" class="group flex items-center gap-3" aria-label="Le Noyau de la Vie — accueil">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="h-10 w-10" role="img">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="#C47A6B" stroke-width="3"/>
+            <circle cx="32" cy="32" r="14" fill="#C47A6B" opacity=".85"/>
+            <circle cx="32" cy="32" r="5.5" fill="#F5EDE6"/>
+          </svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block font-display text-lg font-medium text-ink">Le Noyau de la Vie</span>
+          <span class="block text-[0.7rem] uppercase tracking-[0.22em] text-ink-mute">Périnatalité & parentalité</span>
+        </span>
+      </a>
+
+      <!-- Menu desktop -->
+      <nav aria-label="Navigation principale" class="hidden lg:block">
+        <ul class="nav-list">
+          <li><a href="#a-propos" class="nav-link">À propos</a></li>
+          <li><a href="#accompagnements" class="nav-link">Accompagnements</a></li>
+          <li><a href="#deroule" class="nav-link">Déroulé</a></li>
+          <li><a href="#tarifs" class="nav-link">Tarifs</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- CTA principal -->
+        <a href="#contact" class="btn btn-primary hidden sm:inline-flex">Réserver mon appel découverte</a>
+
+        <!-- Bouton burger (mobile) -->
+        <button id="burger" type="button" class="burger lg:hidden" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile">
+          <span class="burger-bar"></span>
+          <span class="burger-bar"></span>
+          <span class="burger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile déplié -->
+    <nav id="menu-mobile" class="menu-mobile lg:hidden" aria-label="Navigation mobile" hidden>
+      <ul class="space-y-1">
+        <li><a href="#a-propos" class="menu-mobile-link">À propos</a></li>
+        <li><a href="#accompagnements" class="menu-mobile-link">Accompagnements</a></li>
+        <li><a href="#deroule" class="menu-mobile-link">Comment ça se passe</a></li>
+        <li><a href="#tarifs" class="menu-mobile-link">Tarifs</a></li>
+        <li><a href="#temoignages" class="menu-mobile-link">Témoignages</a></li>
+        <li><a href="#faq" class="menu-mobile-link">Questions fréquentes</a></li>
+        <li><a href="#contact" class="menu-mobile-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary mt-5 w-full justify-center">Réserver mon appel découverte</a>
+      <p class="mt-4 text-center text-sm text-ink-mute">Appel découverte de 30 min — sans engagement</p>
+    </nav>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ================================================================
+         2. HERO
+    ================================================================= -->
+    <section id="accueil" class="hero-section">
+      <!-- Formes décoratives d'arrière-plan -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="blob blob-terra -left-32 -top-24"></div>
+        <div class="blob blob-sage -right-24 top-40 hidden md:block"></div>
+      </div>
+
+      <div class="relative mx-auto grid max-w-container items-center gap-12 px-5 pt-32 pb-16 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:pt-40 lg:pb-24">
+
+        <!-- Colonne texte -->
+        <div class="lg:col-span-6 reveal">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Accompagnement à la périnatalité & à la parentalité
+          </p>
+
+          <h1 class="mt-6 font-display text-4xl font-medium leading-[1.1] text-ink sm:text-5xl lg:text-[3.4rem]">
+            Vous n'avez pas à traverser<br class="hidden sm:block" />
+            <em class="text-terra-deep">ce chemin</em> seule.
+          </h1>
+
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+            Du désir d'enfant au post-partum, je vous accompagne avec douceur et justesse —
+            pour que vous viviez chaque étape <strong class="font-semibold text-ink">confiante, informée et entourée</strong>.
+            Un espace sûr, sans jugement, où votre ressenti compte vraiment.
+          </p>
+
+          <!-- CTA principaux -->
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#contact" class="btn btn-primary btn-lg">Réserver mon appel découverte</a>
+            <a href="#accompagnements" class="btn btn-ghost btn-lg">Découvrir les accompagnements</a>
+          </div>
+
+          <!-- Rassurances -->
+          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
+            <li class="flex items-center gap-2"><span class="check" aria-hidden="true"></span>30 min offertes, sans engagement</li>
+            <li class="flex items-center gap-2"><span class="check" aria-hidden="true"></span>En visio ou au cabinet</li>
+            <li class="flex items-center gap-2"><span class="check" aria-hidden="true"></span>Agenda ouvert dès janvier</li>
+          </ul>
+        </div>
+
+        <!-- Colonne visuel -->
+        <div class="lg:col-span-6 reveal" style="--delay:.15s">
+          <figure class="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none">
+            <!--
+              Visuel : remplacez le contenu de `images/hero.jpg` par votre propre photo.
+              Le placeholder SVG est affiché automatiquement si l'image est absente.
+            -->
+            <div class="arch-frame">
+              <img src="images/hero.jpg"
+                   alt="Future maman posant la main sur son ventre, lumière naturelle douce et tons terracotta"
+                   class="h-full w-full object-cover"
+                   loading="eager" width="800" height="1000"
+                   onerror="this.style.display='none'; this.parentElement.classList.add('is-placeholder');" />
+            </div>
+
+            <!-- Carte flottante « rassurance » -->
+            <figcaption class="floating-card">
+              <span class="floating-card-icon" aria-hidden="true">♥</span>
+              <span>
+                <strong class="block font-display text-base font-medium text-ink">Un accompagnement sur-mesure</strong>
+                <span class="text-sm text-ink-soft">Chaque parcours est unique, le vôtre aussi.</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Bandeau de confiance -->
+      <div class="relative mx-auto max-w-container px-5 pb-4 sm:px-8 lg:px-10">
+        <div class="trust-bar reveal">
+          <p class="trust-bar-title">Ils et elles m'ont fait confiance</p>
+          <ul class="trust-bar-items">
+            <li>Approche globale & bienveillante</li>
+            <li>Suivi personnalisé</li>
+            <li>Cadre confidentiel</li>
+            <li>Visio partout en France</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. À PROPOS
+    ================================================================= -->
+    <section id="a-propos" class="section">
+      <div class="mx-auto grid max-w-container gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-10">
+
+        <!-- Portrait -->
+        <div class="lg:col-span-5 reveal">
+          <figure class="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none">
+            <div class="portrait-frame">
+              <img src="images/portrait.jpg"
+                   alt="Portrait de la fondatrice de Le Noyau de la Vie, sourire chaleureux, dans son cabinet"
+                   class="h-full w-full object-cover"
+                   loading="lazy" width="700" height="875"
+                   onerror="this.style.display='none'; this.parentElement.classList.add('is-placeholder');" />
+            </div>
+            <div class="portrait-badge">
+              <span class="font-display text-2xl font-medium text-terra-deep">8 ans</span>
+              <span class="text-xs uppercase tracking-wider text-ink-soft">d'accompagnement</span>
+            </div>
+          </figure>
+        </div>
+
+        <!-- Texte -->
+        <div class="lg:col-span-7 reveal" style="--delay:.1s">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>À propos</p>
+          <h2 class="mt-5 font-display text-3xl font-medium leading-tight text-ink sm:text-4xl">
+            Le Noyau de la Vie, c'est avant tout<br class="hidden sm:block" />
+            une <em class="text-terra-deep">histoire de confiance</em>
+          </h2>
+
+          <div class="mt-6 space-y-5 text-[1.06rem] leading-relaxed text-ink-soft">
+            <p>
+              Devenir parent, c'est traverser une des transitions les plus intenses de la vie.
+              Entre les attentes, les questions, les peurs et la joie immense, il est facile
+              de se sentir seule face à tout cela. <strong class="font-semibold text-ink">Le Noyau de la Vie est né de cette conviction :</strong>
+              personne ne devrait avoir à traverser cette période sans un accompagnement à la hauteur de ce qu'elle porte.
+            </p>
+            <p>
+              Mon approche est <strong class="font-semibold text-ink">globale et bienveillante</strong> :
+              je considère la personne dans sa globalité — le corps, l'émotionnel, la relation de couple,
+              l'histoire familiale et le contexte de vie. Nous avançons à votre rythme, avec des outils concrets,
+              une écoute sans jugement et un cadre clair où tout a droit d'être dit.
+            </p>
+            <p>
+              Cette histoire, je la vis aussi sur moi-même. Après un congé maternité qui m'a confirmé,
+              à travers ma propre expérience de mère, ce que cet accompagnement a de si essentiel,
+              <strong class="font-semibold text-ink">je reviens avec l'énergie renouvelée et la même exigence de douceur</strong>.
+              Mon cabinet reprend son activité dès janvier, avec de nouveaux créneaux ouverts
+              et l'envie intacte de vous accueillir.
+            </p>
+          </div>
+
+          <!-- Valeurs -->
+          <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+            <li class="value-card">
+              <span class="value-icon" aria-hidden="true">◎</span>
+              <h3 class="font-display text-base font-medium text-ink">Écoute réelle</h3>
+              <p class="mt-1 text-sm text-ink-soft">Un espace où rien n'est minérisé, tout est accueilli.</p>
+            </li>
+            <li class="value-card">
+              <span class="value-icon" aria-hidden="true">✿</span>
+              <h3 class="font-display text-base font-medium text-ink">Respect du rythme</h3>
+              <p class="mt-1 text-sm text-ink-soft">Vous menez, j'accompagne. Jamais l'inverse.</p>
+            </li>
+            <li class="value-card">
+              <span class="value-icon" aria-hidden="true">➜</span>
+              <h3 class="font-display text-base font-medium text-ink">Concret & applicable</h3>
+              <p class="mt-1 text-sm text-ink-soft">Des repères simples que vous pouvez emporter chez vous.</p>
+            </li>
+          </ul>
+
+          <p class="mt-8 font-display text-lg italic text-ink">
+            « Le noyau, c'est ce qui tient quand tout le reste bouge. »
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. ACCOMPAGNEMENTS — 4 formules différenciées
+    ================================================================= -->
+    <section id="accompagnements" class="section section-cream">
+      <div class="mx-auto max-w-container px-5 sm:px-8 lg:px-10">
+
+        <header class="section-header reveal">
+          <p class="eyebrow eyebrow-center"><span class="eyebrow-dot" aria-hidden="true"></span>Les accompagnements</p>
+          <h2 class="mt-5 font-display text-3xl font-medium leading-tight text-ink sm:text-4xl">
+            Un soutien adapté à <em class="text-terra-deep">chaque étape</em> de votre histoire
+          </h2>
+          <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
+            Quatre chemins possibles, une même exigence : que vous repartiez avec plus de clarté,
+            plus de confiance et des outils qui vous ressemblent.
+          </p>
+        </header>
+
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+
+          <!-- Formule 1 -->
+          <article class="offer-card reveal">
+            <div class="offer-number" aria-hidden="true">01</div>
+            <h3 class="font-display text-xl font-medium text-ink">Semer</h3>
+            <p class="offer-subtitle">Désir d'enfant & préconception</p>
+            <p class="mt-4 text-[0.97rem] leading-relaxed text-ink-soft">
+              Poser des bases sereines avant la conception : faire le point sur votre santé,
+              votre cycle, votre mode de vie et vos peurs, pour arriver dans ce projet apaisée.
+            </p>
+            <h4 class="mt-6 text-sm font-semibold uppercase tracking-wider text-sage-deep">Ce que vous gagnez</h4>
+            <ul class="offer-list">
+              <li>Bilan personnel de votre terrain et de votre rythme</li>
+              <li>Repères concrets sur le cycle et l'alimentation</li>
+              <li>Espace pour les peurs et les questions de couple</li>
+              <li>Un plan simple, à votre main</li>
+            </ul>
+            <a href="#contact" class="offer-link">En parler ensemble <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- Formule 2 -->
+          <article class="offer-card offer-card--featured reveal" style="--delay:.08s">
+            <div class="offer-number" aria-hidden="true">02</div>
+            <h3 class="font-display text-xl font-medium text-ink">Grandir</h3>
+            <p class="offer-subtitle">Grossesse & préparation à la naissance</p>
+            <p class="mt-4 text-[0.97rem] leading-relaxed text-ink-soft">
+              Traverser les neuf mois avec des repères solides, préparer la naissance
+              (et non « la subir »), et installer un dialogue fluide avec vos soignants.
+            </p>
+            <h4 class="mt-6 text-sm font-semibold uppercase tracking-wider text-sage-deep">Ce que vous gagnez</h4>
+            <ul class="offer-list">
+              <li>Préparation à la naissance personnalisée</li>
+              <li>Travail sur la respiration et le lâcher-prise</li>
+              <li>Préparer le projet de naissance, être entendue</li>
+              <li>Anticiper le post-partum dès maintenant</li>
+            </ul>
+            <a href="#contact" class="offer-link">En parler ensemble <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- Formule 3 -->
+          <article class="offer-card reveal" style="--delay:.16s">
+            <div class="offer-number" aria-hidden="true">03</div>
+            <h3 class="font-display text-xl font-medium text-ink">Accueillir</h3>
+            <p class="offer-subtitle">Post-partum & parentalité</p>
+            <p class="mt-4 text-[0.97rem] leading-relaxed text-ink-soft">
+              Les premières semaines comptent. On prend soin de vous pour que vous puissiez
+              prendre soin de votre bébé — sans vous oublier au passage.
+            </p>
+            <h4 class="mt-6 text-sm font-semibold uppercase tracking-wider text-sage-deep">Ce que vous gagnez</h4>
+            <ul class="offer-list">
+              <li>Soutien face à la fatigue et au baby blues</li>
+              <li>Repères sur le sommeil et l'allaitement</li>
+              <li>Recoller le lien de couple à deux</li>
+              <li>Retrouver vos appétits et votre énergie</li>
+            </ul>
+            <a href="#contact" class="offer-link">En parler ensemble <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- Formule 4 -->
+          <article class="offer-card offer-card--sage reveal" style="--delay:.24s">
+            <div class="offer-number" aria-hidden="true">04</div>
+            <div class="offer-tag">Le plus demandé</div>
+            <h3 class="font-display text-xl font-medium text-ink">Cheminer</h3>
+            <p class="offer-subtitle">Global — du désir d'enfant au post-partum</p>
+            <p class="mt-4 text-[0.97rem] leading-relaxed text-ink-soft">
+              Un fil rouge continu sur toute la périnatalité. Un seul interlocuteur,
+              une histoire suivie de bout en bout, une mémoire qui ne se perd jamais.
+            </p>
+            <h4 class="mt-6 text-sm font-semibold uppercase tracking-wider text-sage-deep">Ce que vous gagnez</h4>
+            <ul class="offer-list">
+              <li>Continuité totale, aucun récit à recommencer</li>
+              <li>Suivi entre les séances par messages</li>
+              <li>Adaptation du déroulé à votre situation</li>
+              <li>Présence clé à chaque tournant</li>
+            </ul>
+            <a href="#contact" class="offer-link">En parler ensemble <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. COMMENT ÇA SE PASSE — 4 étapes
+    ================================================================= -->
+    <section id="deroule" class="section">
+      <div class="mx-auto max-w-container px-5 sm:px-8 lg:px-10">
+
+        <header class="section-header reveal">
+          <p class="eyebrow eyebrow-center"><span class="eyebrow-dot" aria-hidden="true"></span>Comment ça se passe</p>
+          <h2 class="mt-5 font-display text-3xl font-medium leading-tight text-ink sm:text-4xl">
+            Quatre étapes, <em class="text-terra-deep">zéro prise de tête</em>
+          </h2>
+          <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
+            Vous n'avez rien à préparer à part votre présence. Le reste, on le construit ensemble.
+          </p>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-marker" aria-hidden="true">1</span>
+            <div class="step-body">
+              <h3 class="font-display text-lg font-medium text-ink">L'appel découverte</h3>
+              <p class="mt-2 text-[0.97rem] leading-relaxed text-ink-soft">
+                30 minutes en visio, gratuites et sans engagement. Vous me racontez où vous en êtes,
+                je vous dis franchement si — et comment — je peux vous aider.
+              </p>
+            </div>
+          </li>
+          <li class="step reveal" style="--delay:.1s">
+            <span class="step-marker" aria-hidden="true">2</span>
+            <div class="step-body">
+              <h3 class="font-display text-lg font-medium text-ink">Nous posons le cadre</h3>
+              <p class="mt-2 text-[0.97rem] leading-relaxed text-ink-soft">
+                Ensemble, nous choisissons la formule, la fréquence et la durée.
+                Vous recevez un récapitulatif clair : objectifs, rythme, tarifs. Rien de flou.
+              </p>
+            </div>
+          </li>
+          <li class="step reveal" style="--delay:.2s">
+            <span class="step-marker" aria-hidden="true">3</span>
+            <div class="step-body">
+              <h3 class="font-display text-lg font-medium text-ink">Nos séances</h3>
+              <p class="mt-2 text-[0.97rem] leading-relaxed text-ink-soft">
+                1 h par séance, au cabinet ou en visio. On alterne écoute, outils concrets et
+                pistes à explorer chez vous — toujours selon ce qui est vivant pour vous.
+              </p>
+            </div>
+          </li>
+          <li class="step reveal" style="--delay:.3s">
+            <span class="step-marker" aria-hidden="true">4</span>
+            <div class="step-body">
+              <h3 class="font-display text-lg font-medium text-ink">Votre autonomie</h3>
+              <p class="mt-2 text-[0.97rem] leading-relaxed text-ink-soft">
+                L'objectif n'est pas de dépendre de moi. À la fin, vous repartez avec vos repères,
+                votre confiance, et la certitude de savoir où revenir si besoin.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="process-cta reveal">
+          <p class="font-display text-lg text-ink">Prête à faire le premier pas ?</p>
+          <a href="#contact" class="btn btn-primary">Réserver mon appel découverte</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. TARIFS
+    ================================================================= -->
+    <section id="tarifs" class="section section-cream">
+      <div class="mx-auto max-w-container px-5 sm:px-8 lg:px-10">
+
+        <header class="section-header reveal">
+          <p class="eyebrow eyebrow-center"><span class="eyebrow-dot" aria-hidden="true"></span>Tarifs</p>
+          <h2 class="mt-5 font-display text-3xl font-medium leading-tight text-ink sm:text-4xl">
+            Des prix <em class="text-terra-deep">clairs</em>, dès le premier échange
+          </h2>
+          <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
+            Pas de frais cachés, pas d'engagement surprise. Vous savez exactement ce que vous investissez —
+            et ce que vous en tirez.
+          </p>
+        </header>
+
+        <div class="grid gap-6 lg:grid-cols-3">
+
+          <!-- Pack 1 -->
+          <article class="price-card reveal">
+            <h3 class="font-display text-xl font-medium text-ink">À l'unité</h3>
+            <p class="mt-1 text-sm text-ink-soft">Une séance, quand vous en avez besoin</p>
+            <p class="price">
+              <span class="price-value">75 €</span>
+              <span class="price-unit">/ séance de 1 h</span>
+            </p>
+            <ul class="price-list">
+              <li>Séance individuelle, visio ou cabinet</li>
+              <li>Compte-rendu écrit avec vos repères</li>
+              <li>Sans engagement, à la carte</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline w-full justify-center">Choisir cette option</a>
+          </article>
+
+          <!-- Pack 2 (mis en avant) -->
+          <article class="price-card price-card--featured reveal" style="--delay:.1s">
+            <span class="price-badge">Le plus choisi</span>
+            <h3 class="font-display text-xl font-medium text-ink">Pack Grossesse</h3>
+            <p class="mt-1 text-sm text-ink-soft">5 séances, du 1<sup>er</sup> trimestre à la naissance</p>
+            <p class="price">
+              <span class="price-value">330 €</span>
+              <span class="price-old">375 €</span>
+            </p>
+            <ul class="price-list">
+              <li>Préparation à la naissance personnalisée</li>
+              <li>Ateliers respiration & lâcher-prise</li>
+              <li>Aide au projet de naissance</li>
+              <li>Messages entre les séances</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary w-full justify-center">Choisir ce pack</a>
+          </article>
+
+          <!-- Pack 3 -->
+          <article class="price-card reveal" style="--delay:.2s">
+            <h3 class="font-display text-xl font-medium text-ink">Pack Post-partum</h3>
+            <p class="mt-1 text-sm text-ink-soft">4 séances, des premières semaines aux premiers mois</p>
+            <p class="price">
+              <span class="price-value">260 €</span>
+              <span class="price-old">300 €</span>
+            </p>
+            <ul class="price-list">
+              <li>Soutien face à la fatigue et aux doutes</li>
+              <li>Repères sommeil, alimentation, allaitement</li>
+              <li>Recoller le lien de couple</li>
+              <li>Messages entre les séances</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline w-full justify-center">Choisir ce pack</a>
+          </article>
+        </div>
+
+        <!-- Accompagnement global -->
+        <div class="global-offer reveal">
+          <div class="global-offer-text">
+            <span class="offer-tag">Accompagnement global</span>
+            <h3 class="mt-3 font-display text-2xl font-medium text-ink">Du désir d'enfant au post-partum</h3>
+            <p class="mt-3 max-w-2xl text-[1.03rem] leading-relaxed text-ink-soft">
+              10 séances réparties sur toute la période, un suivi par messages entre les rendez-vous,
+              et la continuité d'un seul interlocuteur qui connaît toute votre histoire.
+              C'est l'accompagnement le plus complet — et souvent le plus apaisant.
+            </p>
+          </div>
+          <div class="global-offer-price">
+            <p class="price price--center">
+              <span class="price-value">620 €</span>
+              <span class="price-old">750 €</span>
+            </p>
+            <p class="text-sm text-ink-soft">Paiement en 2 fois possible</p>
+            <a href="#contact" class="btn btn-primary w-full justify-center">Réserver un appel découverte</a>
+          </div>
+        </div>
+
+        <!-- Mentions tarifaires transparentes -->
+        <div class="pricing-note reveal">
+          <p>
+            <strong>À savoir :</strong> les séances en libéral ne sont pas prises en charge par l'Assurance Maladie.
+            Un <strong>crédit d'impôt de 50 %</strong> peut toutefois s'appliquer si vous êtes éligible au crédit d'impôt
+            services à la personne — nous vérifions ensemble lors de l'appel découverte.
+          </p>
+          <p class="mt-2">
+            Devis et facture fournis · Annulation gratuite jusqu'à 48 h avant · Premier appel découverte : <strong>offert</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         7. TÉMOIGNAGES + chiffres clés
+    ================================================================= -->
+    <section id="temoignages" class="section">
+      <div class="mx-auto max-w-container px-5 sm:px-8 lg:px-10">
+
+        <header class="section-header reveal">
+          <p class="eyebrow eyebrow-center"><span class="eyebrow-dot" aria-hidden="true"></span>Témoignages</p>
+          <h2 class="mt-5 font-display text-3xl font-medium leading-tight text-ink sm:text-4xl">
+            Elles racontent <em class="text-terra-deep">leur chemin</em>
+          </h2>
+        </header>
+
+        <div class="grid gap-6 md:grid-cols-3">
+
+          <figure class="quote-card reveal">
+            <div class="quote-mark" aria-hidden="true">“</div>
+            <blockquote class="quote-text">
+              Je suis arrivée épuisée et pleine de doutes. J'en suis repartie avec des réponses,
+              des outils, et surtout l'impression d'avoir enfin le droit de ne pas savoir.
+              Un accompagnement d'une douceur rare.
+            </blockquote>
+            <figcaption class="quote-author">
+              <span class="quote-avatar" aria-hidden="true">C</span>
+              <span>
+                <strong class="block font-semibold text-ink">Camille, 32 ans</strong>
+                <span class="text-sm text-ink-mute">Post-partum · Lyon</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="quote-card reveal" style="--delay:.1s">
+            <div class="quote-mark" aria-hidden="true">“</div>
+            <blockquote class="quote-text">
+              Nous avons préparé la naissance à deux, enfin. Les séances ont débloqué des choses
+              qu'on n'arrivait pas à se dire. Le jour J, on s'est sentis prêts — et accompagnés.
+            </blockquote>
+            <figcaption class="quote-author">
+              <span class="quote-avatar quote-avatar--sage" aria-hidden="true">L</span>
+              <span>
+                <strong class="block font-semibold text-ink">Léa & Thomas</strong>
+                <span class="text-sm text-ink-mute">Préparation à la naissance · Nantes</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="quote-card reveal" style="--delay:.2s">
+            <div class="quote-mark" aria-hidden="true">“</div>
+            <blockquote class="quote-text">
+              Après un parcours difficile, je craignais d'être jugée. Ce n'a jamais été le cas.
+              Juste une écoute vraie, et une méthode qui m'a permis d'avancer à mon rythme.
+            </blockquote>
+            <figcaption class="quote-author">
+              <span class="quote-avatar" aria-hidden="true">S</span>
+              <span>
+                <strong class="block font-semibold text-ink">Sonia, 36 ans</strong>
+                <span class="text-sm text-ink-mute">Désir d'enfant · Bordeaux</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Chiffres clés -->
+        <div class="stats reveal">
+          <div class="stat">
+            <span class="stat-value" data-count="300" data-suffix="+">300+</span>
+            <span class="stat-label">familles accompagnées</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" data-count="8" data-suffix=" ans">8 ans</span>
+            <span class="stat-label">d'expérience périnatale</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" data-count="4.9" data-suffix="/5" data-decimals="1">4,9/5</span>
+            <span class="stat-label">sur 42 avis vérifiés</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">24 h</span>
+            <span class="stat-label">délai moyen de réponse</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         8. FAQ — 9 questions
+    ================================================================= -->
+    <section id="faq" class="section section-cream">
+      <div class="mx-auto max-w-3xl px-5 sm:px-8">
+
+        <header class="section-header reveal">
+          <p class="eyebrow eyebrow-center"><span class="eyebrow-dot" aria-hidden="true"></span>Questions fréquentes</p>
+          <h2 class="mt-5 font-display text-3xl font-medium leading-tight text-ink sm:text-4xl">
+            Ce qu'on me demande <em class="text-terra-deep">le plus souvent</em>
+          </h2>
+        </header>
+
+        <!-- Accordéon (ouverture/fermeture accessible au clavier) -->
+        <div class="faq-list">
+
+          <details class="faq-item reveal">
+            <summary class="faq-question">
+              Je ne sais pas par où commencer, quelle formule choisir ?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>C'est exactement le rôle de l'appel découverte. Vous me racontez votre situation,
+              je vous propose le format le plus juste — et vous restez libre d'accepter ou non.
+              Aucune décision n'est attendue de votre part à la fin de cet échange.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-question">
+              Combien de temps dure un accompagnement ?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Tout dépend de votre situation : de 4 séances pour un besoin ciblé
+              à 10 séances pour un accompagnement global sur plusieurs mois.
+              Nous fixons ensemble une durée initiale que nous réévaluons en cours de route.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-question">
+              Les séances se font-elles en visio ou en présentiel ?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Les deux. Les séances en visio sont tout aussi efficaces et me permettent de vous
+              accompagner partout en France. Si vous êtes à proximité, le cabinet vous accueille
+              dans un cadre calme et confidentiel.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-question">
+              À quel moment de la grossesse faut-il vous consulter ?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Idéalement dès le premier trimestre, pour poser les bases sereinement — mais
+              il n'y a jamais « trop tard ». Je reçois aussi bien les femmes en projet d'enfant
+              que celles à 38 semaines ou en plein post-partum.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-question">
+              Remplacez-vous le suivi médical de ma grossesse ?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Non, et je tiens à ce que ce soit limpide. Mon accompagnement est un soutien
+              éducatif et relationnel : il ne se substitue jamais à votre médecin, votre sage-femme
+              ou toute autre professionnelle de santé. Il complète leur suivi.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-question">
+              Les tarifs sont-ils remboursés ?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Les séances ne sont pas prises en charge par l'Assurance Maladie.
+              Un crédit d'impôt de 50 % peut s'appliquer si vous êtes éligible au crédit d'impôt
+              services à la personne. Nous vérifions votre situation ensemble lors de l'appel découverte,
+              et je fournis la facture adaptée.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-question">
+              Puis-je venir accompagnée ou avec mon bébé ?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Bien sûr. Le post-partum, c'est aussi cela : vous pouvez venir avec votre partenaire,
+              ou avec votre bébé si les circonstances l'exigent. Nous adapterons simplement le rythme
+              de la séance à la réalité du moment.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-question">
+              Comment se passent les rendez-vous entre les séances ?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Avec les packs et l'accompagnement global, vous avez la possibilité de m'écrire
+              entre deux séances. Je réponds sous 24 h ouvrées. Ce fil reste un soutien,
+              pas un service d'astreinte : en cas d'urgence médicale, contactez toujours un professionnel de santé.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-question">
+              Quelles sont les conditions d'annulation ?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Annulation ou report gratuit jusqu'à 48 h avant le rendez-vous.
+              Passé ce délai, la séance est due sauf cas de force majeure — la vie, parfois,
+              impose un imprévu, et nous en parlons toujours.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         9. CONTACT
+    ================================================================= -->
+    <section id="contact" class="section">
+      <div class="mx-auto max-w-container px-5 sm:px-8 lg:px-10">
+
+        <div class="contact-shell reveal">
+
+          <!-- Colonne message rassurant + Calendly -->
+          <div class="contact-info">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Contact</p>
+            <h2 class="mt-5 font-display text-3xl font-medium leading-tight text-ink sm:text-4xl">
+              Parlons de <em class="text-terra-deep">votre histoire</em>
+            </h2>
+            <p class="mt-5 leading-relaxed text-ink-soft">
+              Le premier échange est simple, gratuit et sans aucun engagement.
+              Vous racontez, j'écoute, on voit ensemble si ma manière de travailler
+              vous convient. Aucune pression, aucune vente forcée — c'est une promesse.
+            </p>
+
+            <!-- Lien Calendly -->
+            <a href="https://calendly.com/votre-calendly" target="_blank" rel="noopener noreferrer" class="calendly-card">
+              <span class="calendly-icon" aria-hidden="true">◷</span>
+              <span>
+                <strong class="block font-semibold text-ink">Réserver directement un créneau</strong>
+                <span class="text-sm text-ink-soft">Via mon agenda en ligne — réponse immédiate</span>
+              </span>
+              <span aria-hidden="true" class="text-terra-deep">→</span>
+            </a>
+
+            <ul class="contact-details">
+              <li>
+                <span class="contact-detail-label">E-mail</span>
+                <a href="mailto:bonjour@le-noyau-de-la-vie.fr">bonjour@le-noyau-de-la-vie.fr</a>
+              </li>
+              <li>
+                <span class="contact-detail-label">Téléphone</span>
+                <a href="tel:+33600000000">06 00 00 00 00</a>
+              </li>
+              <li>
+                <span class="contact-detail-label">Cabinet</span>
+                <span>12 rue des Tilleuls, 69000 Lyon — & en visio partout en France</span>
+              </li>
+            </ul>
+
+            <p class="contact-reassurance">
+              <span aria-hidden="true">✿</span>
+              Vos informations restent strictement confidentielles et ne sont jamais transmises à des tiers.
+            </p>
+          </div>
+
+          <!-- Formulaire -->
+          <div class="contact-form-wrap">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="prenom">Prénom <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="prenom" name="prenom" autocomplete="given-name" required placeholder="Votre prénom" />
+                  <p class="field-error" data-for="prenom" hidden>Merci d'indiquer votre prénom.</p>
+                </div>
+                <div class="form-field">
+                  <label for="nom">Nom <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="nom" name="nom" autocomplete="family-name" required placeholder="Votre nom" />
+                  <p class="field-error" data-for="nom" hidden>Merci d'indiquer votre nom.</p>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="email">E-mail <span class="required" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" required placeholder="vous@exemple.fr" />
+                <p class="field-error" data-for="email" hidden>Merci d'indiquer une adresse e-mail valide.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="telephone">Téléphone <span class="text-ink-mute font-normal">(facultatif)</span></label>
+                <input type="tel" id="telephone" name="telephone" autocomplete="tel" placeholder="06 00 00 00 00" />
+              </div>
+
+              <div class="form-field">
+                <label for="moment">Où en êtes-vous aujourd'hui ? <span class="required" aria-hidden="true">*</span></label>
+                <select id="moment" name="moment" required>
+                  <option value="" selected disabled>Choisissez une option</option>
+                  <option value="desir">Projet ou désir d'enfant</option>
+                  <option value="grossesse">Grossesse / préparation à la naissance</option>
+                  <option value="postpartum">Post-partum (0 à 12 mois)</option>
+                  <option value="global">Un accompagnement global</option>
+                  <option value="autre">Autre / je ne sais pas encore</option>
+                </select>
+                <p class="field-error" data-for="moment" hidden>Merci de choisir une option.</p>
+              </div>
+
+              <div class="form-field">
+                <label for="message">Votre message <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" rows="4" required placeholder="Dites-moi en quelques mots ce qui vous amène — il n'y a pas de bonne réponse."></textarea>
+                <p class="field-error" data-for="message" hidden>Merci d'écrire quelques mots (10 caractères minimum).</p>
+              </div>
+
+              <div class="form-field form-check">
+                <input type="checkbox" id="rgpd" name="rgpd" required />
+                <label for="rgpd">
+                  J'accepte que mes données soient utilisées pour me recontacter.
+                  Elles ne seront ni revendues ni transmises.
+                  <span class="required" aria-hidden="true">*</span>
+                </label>
+                <p class="field-error" data-for="rgpd" hidden>Votre accord est nécessaire pour vous répondre.</p>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg w-full justify-center" id="submit-btn">
+                Envoyer mon message
+              </button>
+
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              <p class="mt-4 text-center text-sm text-ink-mute">
+                Réponse sous 24 h ouvrées — et souvent bien avant.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         10. BANDEAU FINAL AVANT FOOTER
+    ================================================================= -->
+    <section class="final-banner">
+      <div class="mx-auto max-w-container px-5 py-16 text-center sm:px-8 lg:px-10">
+        <h2 class="mx-auto max-w-3xl font-display text-3xl font-medium leading-tight text-white sm:text-4xl">
+          Vous portez déjà beaucoup.<br />
+          Il est temps que l'on prenne soin de <em class="text-cream">vous</em>.
+        </h2>
+        <a href="#contact" class="btn btn-light btn-lg mt-8">Réserver mon appel découverte</a>
+        <p class="mt-4 text-sm text-cream/85">30 minutes · gratuit · sans engagement</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       11. FOOTER COMPLET
+  ================================================================= -->
+  <footer class="site-footer">
+    <div class="mx-auto max-w-container px-5 py-14 sm:px-8 lg:px-10">
+
+      <div class="grid gap-10 md:grid-cols-4">
+        <!-- Logo & signature -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 64 64" class="h-10 w-10" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="none" stroke="#D9A193" stroke-width="3"/>
+              <circle cx="32" cy="32" r="14" fill="#C47A6B"/>
+              <circle cx="32" cy="32" r="5.5" fill="#3F2E2A"/>
+            </svg>
+            <span class="font-display text-lg font-medium text-white">Le Noyau de la Vie</span>
+          </div>
+          <p class="mt-4 max-w-md text-sm leading-relaxed text-cream/75">
+            Accompagnement à la périnatalité et à la parentalité, du désir d'enfant au post-partum.
+            Un cadre doux, confidentiel et sans jugement pour traverser la plus belle des transitions.
+          </p>
+          <p class="mt-5 font-display text-base italic text-terra-soft">
+            « Prendre soin du noyau, c'est tenir toute la maison debout. »
+          </p>
+
+          <!-- Réseaux sociaux -->
+          <ul class="social-list">
+            <li>
+              <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram — Le Noyau de la Vie">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook — Le Noyau de la Vie">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v7h3v-7h2.5l.5-3H14V9z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — Le Noyau de la Vie">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M6.5 8.5A2 2 0 1 1 6.5 4.5a2 2 0 0 1 0 4zM5 10h3v10H5V10zm5 0h3v1.4c.5-.9 1.6-1.6 3-1.6 2.5 0 4 1.6 4 4.7V20h-3v-5c0-1.4-.6-2.3-1.8-2.3-1.1 0-1.7.8-2 1.6-.1.3-.1.7-.1 1V20h-3V10z"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Liens de pied de page">
+          <h2 class="footer-title">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#a-propos">À propos</a></li>
+            <li><a href="#accompagnements">Accompagnements</a></li>
+            <li><a href="#deroule">Comment ça se passe</a></li>
+            <li><a href="#tarifs">Tarifs</a></li>
+            <li><a href="#temoignages">Témoignages</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Informations -->
+        <div>
+          <h2 class="footer-title">Informations</h2>
+          <ul class="footer-links">
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="cgv.html">CGV</a></li>
+            <li><a href="#contact">Politique de confidentialité</a></li>
+            <li><a href="mailto:bonjour@le-noyau-de-la-vie.fr">bonjour@le-noyau-de-la-vie.fr</a></li>
+            <li><a href="tel:+33600000000">06 00 00 00 00</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Le Noyau de la Vie — Tous droits réservés.</p>
+        <p>Fait avec soin, à Lyon.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script principal (vanilla JS, léger) -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
